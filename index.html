@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Portfolio personnel de MATHIS, développeur web et mobile en formation.">
+
+    <meta name="theme-color" content="#050812">
+
+    <title>MATHIS | Digital Developer</title>
+
+    <style>
+        /* =========================
+           VARIABLES ET BASE
+        ========================== */
+
+        :root {
+            --bg: #050812;
+            --bg-light: #0a1222;
+            --card: #0c1729;
+            --blue: #00aaff;
+            --cyan: #00e5ff;
+            --white: #f4f8ff;
+            --gray: #94a6bd;
+            --border: rgba(0, 170, 255, 0.22);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--bg);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        ::selection {
+            background: var(--blue);
+            color: #000;
+        }
+
+        /* =========================
+           FOND CYBERPUNK
+        ========================== */
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+
+            background:
+                radial-gradient(
+                    ellipse at 15% 20%,
+                    rgba(0, 100, 255, .15),
+                    transparent 40%
+                ),
+                radial-gradient(
+                    ellipse at 85% 65%,
+                    rgba(0, 220, 255, .09),
+                    transparent 40%
+                );
+        }
+
+        .grid-background {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+
+            background-image:
+                linear-gradient(
+                    rgba(0, 170, 255, .035) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(0, 170, 255, .035) 1px,
+                    transparent 1px
+                );
+
+            background-size: 50px 50px;
+            mask-image: linear-gradient(
+                to bottom,
+                black,
+                transparent 85%
+            );
+        }
+
+        /* =========================
+           BARRE DE NAVIGATION
+        ========================== */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 18px 8%;
+
+            background: rgba(5, 8, 18, .88);
+            backdrop-filter: blur(15px);
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: var(--blue);
+            text-shadow: 0 0 15px var(--blue);
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        nav a {
+            font-size: 14px;
+            color: var(--gray);
+            transition: .3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--cyan);
+            text-shadow: 0 0 12px var(--blue);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            color: var(--cyan);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 7px 12px;
+            cursor: pointer;
+        }
+
+        /* =========================
+           BOUTONS
+        ========================== */
+
+        .btn {
+            display: inline-block;
+            padding: 13px 25px;
+
+            color: #00101c;
+            background: var(--blue);
+
+            font-weight: bold;
+            border: 1px solid var(--blue);
+            border-radius: 5px;
+
+            box-shadow: 0 0 18px rgba(0, 170, 255, .3);
+
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: var(--cyan);
+            border-color: var(--cyan);
+            box-shadow: 0 0 30px var(--blue);
+            transform: translateY(-4px);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 13px 25px;
+
+            color: var(--cyan);
+            border: 1px solid var(--blue);
+            border-radius: 5px;
+
+            transition: .3s;
+        }
+
+        .btn-outline:hover {
+            background: rgba(0, 170, 255, .12);
+            box-shadow: 0 0 20px rgba(0, 170, 255, .25);
+        }
+
+        /* =========================
+           ACCUEIL
+        ========================== */
+
+        .hero {
+            min-height: 100vh;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            padding: 140px 20px 90px;
+            text-align: center;
+        }
+
+        .hero-label {
+            color: var(--cyan);
+            font-size: 12px;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(65px, 12vw, 125px);
+            font-weight: 900;
+            letter-spacing: 12px;
+            line-height: 1.2;
+
+            background: linear-gradient(
+                90deg,
+                white,
+                var(--cyan),
+                var(--blue),
+                white
+            );
+
+            background-size: 250% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+
+            animation: shine 5s linear infinite;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 250% center;
+            }
+        }
+
+        .hero h2 {
+            margin: 15px 0;
+            font-size: clamp(19px, 4vw, 30px);
+            color: var(--blue);
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 15px auto 30px;
+            color: var(--gray);
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .scroll-indicator {
+            margin-top: 70px;
+            font-size: 12px;
+            color: var(--gray);
+            letter-spacing: 3px;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            50% {
+                transform: translateY(10px);
+            }
+        }
+
+        /* =========================
+           SECTIONS
+        ========================== */
+
+        .section {
+            padding: 100px 10%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-heading small {
+            color: var(--cyan);
+            letter-spacing: 4px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(30px, 5vw, 43px);
+            margin-top: 10px;
+        }
+
+        .section-heading h2 span {
+            color: var(--blue);
+        }
+
+        /* =========================
+           A PROPOS
+        ========================== */
+
+        .about-box {
+            max-width: 850px;
+            margin: auto;
+
+            padding: 35px;
+
+            background: rgba(12, 23, 41, .75);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+
+            box-shadow: 0 0 35px rgba(0, 100, 255, .06);
+        }
+
+        .about-box p {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .about-box strong {
+            color: var(--cyan);
+        }
+
+        .about-tag {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 7px 13px;
+
+            color: var(--cyan);
+            background: rgba(0, 170, 255, .08);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        /* =========================
+           COMPETENCES
+        ========================== */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(190px, 1fr)
+            );
+            gap: 20px;
+        }
+
+        .skill-card {
+            padding: 28px 20px;
+            text-align: center;
+
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+
+            transition: .3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--cyan);
+            box-shadow: 0 0 25px rgba(0, 170, 255, .12);
+        }
+
+        .skill-icon {
+            font-size: 35px;
+            color: var(--cyan);
+            margin-bottom: 12px;
+        }
+
+        .skill-card h3 {
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .skill-card p {
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+        .skill-status {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--cyan);
+            font-size: 11px;
+        }
+
+        /* =========================
+           PROJETS
+        ========================== */
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(250px, 1fr)
+            );
+            gap: 25px;
+        }
+
+        .project-card {
+            padding: 30px;
+
+            background: linear-gradient(
+                145deg,
+                #101d32,
+                #080e1a
+            );
+
+            border: 1px solid var(--border);
+            border-radius: 10px;
+
+            transition: .3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+            border-color: var(--blue);
+            box-shadow: 0 0 25px rgba(0, 170, 255, .12);
+        }
+
+        .project-number {
+            color: var(--cyan);
+            font-size: 13px;
+            letter-spacing: 3px;
+        }
+
+        .project-card h3 {
+            margin: 15px 0;
+            color: white;
+        }
+
+        .project-card p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .project-status {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 5px 10px;
+
+            font-size: 11px;
+            color: var(--cyan);
+
+            background: rgba(0, 170, 255, .1);
+            border-radius: 4px;
+        }
+
+        /* =========================
+           CONTACT
+        ========================== */
+
+        .contact-box {
+            max-width: 700px;
+            margin: auto;
+            padding: 45px 25px;
+
+            text-align: center;
+
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .contact-box p {
+            color: var(--gray);
+            margin: 15px 0 30px;
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            padding: 30px 15px;
+            text-align: center;
+
+            background: #03060d;
+            border-top: 1px solid var(--border);
+        }
+
+        footer p {
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+        footer span {
+            color: var(--cyan);
+        }
+
+        /* =========================
+           ANIMATIONS AU SCROLL
+        ========================== */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================
+           RESPONSIVE MOBILE
+        ========================== */
+
+        @media (max-width: 750px) {
+
+            header {
+                padding: 15px 6%;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+
+                padding: 25px;
+                flex-direction: column;
+                gap: 22px;
+
+                background: #080e1a;
+                border-bottom: 1px solid var(--border);
+            }
+
+            nav.open {
+                display: flex;
+            }
+
+            .hero h1 {
+                letter-spacing: 5px;
+            }
+
+            .section {
+                padding: 75px 6%;
+            }
+
+            .about-box {
+                padding: 25px;
+            }
+
+            .scroll-indicator {
+                margin-top: 50px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="grid-background"></div>
+
+    <!-- NAVIGATION -->
+
+    <header>
+
+        <a href="#accueil" class="logo">
+            MATHIS<span>.</span>
+        </a>
+
+        <button
+            class="menu-btn"
+            id="menuBtn"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+            aria-controls="navigation"
+        >
+            ☰
+        </button>
+
+        <nav id="navigation">
+            <a href="#accueil">Accueil</a>
+            <a href="#apropos">À propos</a>
+            <a href="#competences">Compétences</a>
+            <a href="#projets">Projets</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <!-- ACCUEIL -->
+
+    <main>
+
+        <section class="hero" id="accueil">
+
+            <div class="hero-label">
+                BIENVENUE DANS MON UNIVERS NUMÉRIQUE
+            </div>
+
+            <h1>MATHIS</h1>
+
+            <h2>Développeur Web & Mobile</h2>
+
+            <p>
+                Étudiant passionné par la technologie,
+                le développement et la création numérique.
+                Je construis progressivement mes compétences
+                pour donner vie à mes idées.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#projets" class="btn">
+                    Explorer mes projets
+                </a>
+
+                <a href="#contact" class="btn-outline">
+                    Me contacter
+                </a>
+
+            </div>
+
+            <div class="scroll-indicator">
+                EXPLORER ↓
+            </div>
+
+        </section>
+
+
+        <!-- A PROPOS -->
+
+        <section class="section reveal" id="apropos">
+
+            <div class="section-heading">
+                <small>01 / QUI SUIS-JE ?</small>
+                <h2>À propos de <span>moi</span></h2>
+            </div>
+
+            <div class="about-box">
+
+                <p>
+                    Je m'appelle <strong>Mathis</strong>.
+                    Je suis étudiant en développement web et mobile.
+                </p>
+
+                <p>
+                    Je m'intéresse à la programmation,
+                    à la conception d'applications et
+                    aux nouvelles technologies.
+                </p>
+
+                <p>
+                    Mon objectif est de devenir un
+                    <strong>développeur polyvalent</strong>,
+                    capable de concevoir des expériences
+                    numériques modernes et utiles.
+                </p>
+
+                <p>
+                    Je suis actuellement en apprentissage
+                    et je cherche constamment à progresser
+                    à travers la pratique.
+                </p>
+
+                <span class="about-tag">Étudiant en développement</span>
+                <span class="about-tag">Passionné de technologie</span>
+                <span class="about-tag">En apprentissage</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- COMPETENCES -->
+
+        <section class="section reveal" id="competences">
+
+            <div class="section-heading">
+                <small>02 / MON SAVOIR-FAIRE</small>
+                <h2>Mes <span>compétences</span></h2>
+            </div>
+
+            <div class="skills-grid">
+
+                <div class="skill-card">
+                    <div class="skill-icon">〈/〉</div>
+                    <h3>HTML</h3>
+                    <p>Structure et organisation des pages web.</p>
+                    <span class="skill-status">Bases acquises</span>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">✧</div>
+                    <h3>CSS</h3>
+                    <p>Design, mise en page et responsive design.</p>
+                    <span class="skill-status">Bases acquises</span>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">JS</div>
+                    <h3>JavaScript</h3>
+                    <p>Programmation et interactivité web.</p>
+                    <span class="skill-status">À approfondir</span>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">▣</div>
+                    <h3>Mobile</h3>
+                    <p>Conception d'applications mobiles.</p>
+                    <span class="skill-status">En apprentissage</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJETS -->
+
+        <section class="section reveal" id="projets">
+
+            <div class="section-heading">
+                <small>03 / MES CRÉATIONS</small>
+                <h2>Mes <span>projets</span></h2>
+            </div>
+
+            <div class="projects-grid">
+
+                <article class="project-card">
+
+                    <span class="project-number">PROJECT_001</span>
+
+                    <h3>Portfolio MATHIS</h3>
+
+                    <p>
+                        Création de mon site personnel
+                        avec HTML, CSS et JavaScript.
+                    </p>
+
+                    <span class="project-status">
+                        En développement
+                    </span>
+
+                </article>
+
+
+                <article class="project-card">
+
+                    <span class="project-number">PROJECT_002</span>
+
+                    <h3>Constellations Connect</h3>
+
+                    <p>
+                        Projet de conception d'une plateforme
+                        de messagerie et de communication
+                        pour le web et le mobile.
+                    </p>
+
+                    <span class="project-status">
+                        Concept en préparation
+                    </span>
+
+                </article>
+
+
+                <article class="project-card">
+
+                    <span class="project-number">PROJECT_003</span>
+
+                    <h3>Prochain projet</h3>
+
+                    <p>
+                        Un nouvel espace pour présenter
+                        mes futures réalisations et
+                        expériences de programmation.
+                    </p>
+
+                    <span class="project-status">
+                        À venir
+                    </span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT -->
+
+        <section class="section reveal" id="contact">
+
+            <div class="section-heading">
+                <small>04 / RESTONS EN CONTACT</small>
+                <h2>Me <span>contacter</span></h2>
+            </div>
+
+            <div class="contact-box">
+
+                <h3>Un projet en tête ?</h3>
+
+                <p>
+                    Tu souhaites échanger avec moi
+                    ou discuter d'une collaboration ?
+                    N'hésite pas à me contacter.
+                </p>
+
+                <!-- Remplace cette adresse par ton vrai email -->
+
+                <a
+                    href="nahummathis61@gmail.com"
+                    class="btn"
+                >
+                    Envoyer un email
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- PIED DE PAGE -->
+
+    <footer>
+
+        <p>
+            © <span id="year"></span>
+            <span>MATHIS</span>.
+            Tous droits réservés.
+        </p>
+
+        <p>Designed with HTML, CSS & JavaScript.</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // MENU MOBILE
+
+        const menuBtn = document.getElementById("menuBtn");
+        const navigation = document.getElementById("navigation");
+
+        menuBtn.addEventListener("click", () => {
+
+            const isOpen = navigation.classList.toggle("open");
+
+            menuBtn.setAttribute("aria-expanded", isOpen);
+            menuBtn.textContent = isOpen ? "✕" : "☰";
+
+        });
+
+        // FERMER LE MENU APRES UN CLIC
+
+        document.querySelectorAll("nav a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navigation.classList.remove("open");
+                menuBtn.setAttribute("aria-expanded", "false");
+                menuBtn.textContent = "☰";
+
+            });
+
+        });
+
+        // ANIMATION DES SECTIONS
+
+        const observer = new IntersectionObserver((entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.12
+        });
+
+        document.querySelectorAll(".reveal").forEach(section => {
+            observer.observe(section);
+        });
+
+        // ANNEE AUTOMATIQUE
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        // MESSAGE CONSOLE
+
+        console.log("Bienvenue sur le portfolio de MATHIS.");
+
+    </script>
+
+</body>
+</html>
+
+  
