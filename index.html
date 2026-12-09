@@ -3,9 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio de Mathis, étudiant développeur web et mobile passionné par les nouvelles technologies.">
+    <meta name="description" content="Portfolio de NAHUM Mathis, étudiant développeur web et mobile passionné par les nouvelles technologies.">
     <meta name="theme-color" content="#050812">
-    <title>Mathis.F | Développeur Web &amp; Mobile</title>
+    <meta property="og:title" content="Mathis F. | Développeur Web &amp; Mobile">
+    <meta property="og:description" content="Portfolio de NAHUM Mathis, étudiant développeur web et mobile.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mathaz0k1.github.io/">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Mathis F. | Développeur Web &amp; Mobile">
+    <meta name="twitter:description" content="Portfolio de NAHUM Mathis, étudiant développeur web et mobile.">
+    <title>Mathis F. | Développeur Web &amp; Mobile</title>
 
     <script>document.documentElement.classList.add("js");</script>
 
@@ -45,6 +52,20 @@
             outline: 3px solid var(--cyan);
             outline-offset: 4px;
         }
+
+        .skip-link {
+            position: fixed;
+            z-index: 2000;
+            top: -100px;
+            left: 20px;
+            padding: 10px 15px;
+            border-radius: 5px;
+            background: var(--cyan);
+            color: #00101c;
+            font-weight: bold;
+        }
+
+        .skip-link:focus { top: 10px; }
 
         body::before {
             content: "";
@@ -383,9 +404,14 @@
             .reveal { opacity: 1; transform: none; }
         }
     </style>
+
+    <noscript>
+        <style>.reveal { opacity: 1; transform: none; }</style>
+    </noscript>
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Aller au contenu</a>
     <div class="grid-background" aria-hidden="true"></div>
 
     <header>
@@ -397,7 +423,7 @@
         </button>
 
         <nav id="navigation" aria-label="Navigation principale">
-            <a href="#accueil">Accueil</a>
+            <a href="#accueil" class="active" aria-current="location">Accueil</a>
             <a href="#apropos">À propos</a>
             <a href="#competences">Compétences</a>
             <a href="#projets">Projets</a>
@@ -405,10 +431,10 @@
         </nav>
     </header>
 
-    <main>
+    <main id="main-content">
         <section class="hero" id="accueil">
             <div class="hero-label">BIENVENUE DANS MON UNIVERS NUMÉRIQUE</div>
-            <h1>MATHIS</h1>
+            <h1>NAHUM MATHIS</h1>
             <h2>Développeur Web &amp; Mobile</h2>
             <p>
                 Étudiant passionné par la technologie, le développement et la création numérique.
@@ -549,6 +575,16 @@
             link.addEventListener("click", closeMenu);
         });
 
+        document.addEventListener("click", event => {
+            if (
+                navigation.classList.contains("open") &&
+                !navigation.contains(event.target) &&
+                !menuBtn.contains(event.target)
+            ) {
+                closeMenu();
+            }
+        });
+
         document.addEventListener("keydown", event => {
             if (event.key === "Escape") closeMenu();
         });
@@ -581,7 +617,14 @@
                 if (!visible) return;
 
                 navLinks.forEach(link => {
-                    link.classList.toggle("active", link.getAttribute("href") === `#${visible.target.id}`);
+                    const isActive = link.getAttribute("href") === `#${visible.target.id}`;
+                    link.classList.toggle("active", isActive);
+
+                    if (isActive) {
+                        link.setAttribute("aria-current", "location");
+                    } else {
+                        link.removeAttribute("aria-current");
+                    }
                 });
             }, { rootMargin: "-35% 0px -55%", threshold: 0 });
 
