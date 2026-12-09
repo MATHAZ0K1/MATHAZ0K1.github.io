@@ -1,16 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0c1729"/>
       <stop offset="1" stop-color="#050812"/>
     </linearGradient>
-    <linearGradient id="letter" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="m" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#00e5ff"/>
       <stop offset="1" stop-color="#00aaff"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
-  <rect x="2" y="2" width="60" height="60" rx="13" fill="none" stroke="#00aaff" stroke-opacity=".55" stroke-width="2"/>
-  <path d="M15 18h8v20c0 3 1 5 4 5 2 0 4-1 6-3V18h8v32h-8v-4c-3 3-6 5-10 5-6 0-8-4-8-11V18Z" fill="url(#letter)"/>
-  <circle cx="49" cy="47" r="4" fill="#00e5ff"/>
+  <rect width="64" height="64" rx="14" fill="url(#background)"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#00aaff" stroke-opacity=".65" stroke-width="2"/>
+  <path d="M12 48V16h8l12 17 12-17h8v32h-9V30l-11 15-11-15v18H12Z" fill="url(#m)"/>
 </svg>
