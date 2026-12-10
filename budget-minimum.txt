@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathis F. | Développeur Web &amp; Mobile</title>
+</head>
+<body>
+    <p>Modification budgétaire : minimum 100000 FCFA ou 1000 EUR.</p>
+</body>
+</html>
